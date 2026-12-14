@@ -3,6 +3,7 @@
 import Link from 'next/link'
 import { Search, Menu, X, Facebook, Youtube, Twitter } from 'lucide-react'
 import { useState, useEffect } from 'react'
+import { adToBS } from '@/app/lib/nepali-date'
 
 const categories = [
   { name: 'गृहपृष्ठ', slug: '/', icon: '🏠' },
@@ -62,8 +63,11 @@ function useNepaliDateTime() {
       ].join(':')
 
       const englishDate = `${englishDays[now.getDay()]}, ${englishMonths[now.getMonth()]} ${now.getDate()}, ${now.getFullYear()}`
-      const bsYear = now.getFullYear() + 56
-      const nepaliDate = `${nepaliMonths[now.getMonth()]} ${toNepaliNum(now.getDate())}, ${toNepaliNum(bsYear)}`
+
+      const bs = adToBS(now)
+      const nepaliDate = bs
+        ? `${nepaliMonths[bs.month]} ${toNepaliNum(bs.day)}, ${toNepaliNum(bs.year)}`
+        : ''
 
       setDateTime({
         day: nepaliDays[now.getDay()],
